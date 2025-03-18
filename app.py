@@ -154,7 +154,7 @@ def create_ui():
                     temperature = gr.Slider(
                         minimum=0.0, 
                         maximum=2.0, 
-                        value=0.4, 
+                        value=1, 
                         step=0.05, 
                         label="Temperature", 
                         info="Controls randomness in generation (0 = deterministic, 1 = creative, 2 = extreme)"

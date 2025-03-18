@@ -1,8 +1,8 @@
 ---
 title: Gemini Image Editing
-emoji: 💻
-colorFrom: yellow
-colorTo: indigo
+emoji: ✨
+colorFrom: blue
+colorTo: purple
 sdk: gradio
 sdk_version: 5.21.0
 app_file: app.py

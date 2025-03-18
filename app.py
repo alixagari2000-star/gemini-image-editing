@@ -136,20 +136,14 @@ def create_ui():
         # Store image history in state
         image_history = gr.State([])
         
-        # Settings visibility state
-        settings_visible = gr.State(False)
-        
         with gr.Row():
             with gr.Column():
                 input_image = gr.Image(type="pil", label="Upload Image")
                 prompt = gr.Textbox(label="Edit Description", placeholder="Describe the edit you want...")
                 api_key = gr.Textbox(label="Gemini API Key", placeholder="Enter your Gemini API key", type="password")
                 
-                # Settings button and panel
-                settings_btn = gr.Button("⚙️ Settings", scale=0.15)
-                
-                with gr.Column(visible=False) as settings_panel:
-                    gr.Markdown("### Advanced Settings")
+                # Replace hidden settings with accordion
+                with gr.Accordion("Advanced Settings", open=False):
                     temperature = gr.Slider(
                         minimum=0.0, 
                         maximum=2.0, 
@@ -166,16 +160,6 @@ def create_ui():
             with gr.Column():
                 output_image = gr.Image(type="pil", label="Edited Image")
                 status = gr.Textbox(label="Status", interactive=False)
-        
-        # Toggle settings visibility
-        def toggle_settings(visible):
-            return not visible, not visible
-        
-        settings_btn.click(
-            fn=toggle_settings,
-            inputs=[settings_visible],
-            outputs=[settings_visible, settings_panel]
-        )
         
         # Set up event handlers
         edit_btn.click(

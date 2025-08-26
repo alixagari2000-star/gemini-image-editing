@@ -6,6 +6,8 @@ import json
 import os
 import asyncio
 from google import genai
+#import google.generativeai as genai
+
 from google.genai import types
 
 # Function to convert PIL Image to bytes
@@ -34,7 +36,7 @@ async def generate_image_gemini(prompt, image, api_key, temperature=0.4):
     
     try:
         # Initialize Gemini client with API key
-        client = genai.Client(api_key=api_key)
+        client = genai.Client(api_key="AIzaSyAxAUAOJzMhTOY1M5Sb3Hgrma5_XzMvEyM")
         
         # Convert PIL image to bytes
         image_bytes = await load_image_base64(image)
